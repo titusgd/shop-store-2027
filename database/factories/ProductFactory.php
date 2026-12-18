@@ -28,4 +28,34 @@ class ProductFactory extends Factory
             'sort_order' => 0,
         ];
     }
+
+    public function active(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => ProductStatus::Active,
+        ]);
+    }
+
+    public function archived(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => ProductStatus::Archived,
+        ]);
+    }
+
+    public function configure(): static
+    {
+        return $this->afterCreating(function (Product $product): void {
+            if ($product->translations()->exists()) {
+                return;
+            }
+
+            $product->translations()->create([
+                'locale' => 'zh-TW',
+                'name' => '商品 '.$product->id,
+                'short_description' => null,
+                'description' => null,
+            ]);
+        });
+    }
 }

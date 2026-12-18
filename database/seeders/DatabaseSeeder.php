@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             OfflinePaymentAccountSeeder::class,
             AdminSeeder::class,
             CategorySeeder::class,
+            ProductSeeder::class,
         ]);
     }
 }
