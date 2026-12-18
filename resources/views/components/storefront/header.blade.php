@@ -1,11 +1,26 @@
 @php
     $navItems = [
         ['label' => __('store.nav.new'), 'href' => '#featured'],
-        ['label' => __('store.nav.earrings'), 'href' => '#categories'],
-        ['label' => __('store.nav.necklace'), 'href' => '#categories'],
-        ['label' => __('store.nav.hair'), 'href' => '#categories'],
-        ['label' => __('store.nav.guide'), 'href' => '#trust'],
     ];
+
+    foreach (($categories ?? collect())->take(3) as $category) {
+        $navItems[] = [
+            'label' => $category->translatedName($categoryLocale ?? 'zh-TW'),
+            'href' => '#category-'.$category->slug,
+        ];
+    }
+
+    if (count($navItems) === 1) {
+        $navItems = [
+            ['label' => __('store.nav.new'), 'href' => '#featured'],
+            ['label' => __('store.nav.earrings'), 'href' => '#categories'],
+            ['label' => __('store.nav.necklace'), 'href' => '#categories'],
+            ['label' => __('store.nav.hair'), 'href' => '#categories'],
+            ['label' => __('store.nav.guide'), 'href' => '#trust'],
+        ];
+    } else {
+        $navItems[] = ['label' => __('store.nav.guide'), 'href' => '#trust'];
+    }
 @endphp
 
 <header

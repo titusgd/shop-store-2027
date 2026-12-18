@@ -10,9 +10,18 @@
         <div>
             <h2 class="text-sm font-semibold tracking-wide text-ink">商品分類</h2>
             <ul class="mt-4 space-y-2 text-sm text-ink-muted">
-                <li><a href="#categories" class="transition hover:text-accent">耳環</a></li>
-                <li><a href="#categories" class="transition hover:text-accent">項鍊</a></li>
-                <li><a href="#categories" class="transition hover:text-accent">髮飾</a></li>
+                @forelse (($categories ?? collect()) as $category)
+                    <li>
+                        <a
+                            href="#category-{{ $category->slug }}"
+                            class="transition hover:text-accent"
+                        >
+                            {{ $category->translatedName($categoryLocale ?? 'zh-TW') }}
+                        </a>
+                    </li>
+                @empty
+                    <li class="text-ink-subtle">分類準備中</li>
+                @endforelse
                 <li><a href="#featured" class="transition hover:text-accent">本週新品</a></li>
             </ul>
         </div>
