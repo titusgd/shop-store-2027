@@ -128,6 +128,36 @@ class LocaleSwitchTest extends TestCase
             ->assertDontSee('營運總覽', false);
     }
 
+    public function test_admin_sticky_topbar_shows_locale_switcher_on_category_create(): void
+    {
+        $this->seed(LocaleSeeder::class);
+
+        $admin = Admin::factory()->superAdmin()->create();
+
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.categories.create'))
+            ->assertOk()
+            ->assertSee('繁中', false)
+            ->assertSee('简中', false)
+            ->assertSee(route('locale.switch', ['locale' => 'zh-TW']), false)
+            ->assertSee(route('locale.switch', ['locale' => 'zh-CN']), false)
+            ->assertDontSee('hidden sm:inline-flex', false);
+    }
+
+    public function test_empty_locale_cache_is_not_sticky_after_seed(): void
+    {
+        Cache::forever(LocaleService::CACHE_KEY, []);
+
+        $this->assertTrue(app(LocaleService::class)->activeLocales()->isEmpty());
+
+        $this->seed(LocaleSeeder::class);
+
+        $locales = app(LocaleService::class)->activeLocales();
+
+        $this->assertCount(2, $locales);
+        $this->assertSame(['zh-TW', 'zh-CN'], $locales->pluck('code')->all());
+    }
+
     public function test_unsupported_locale_returns_not_found(): void
     {
         $this->seed(LocaleSeeder::class);
