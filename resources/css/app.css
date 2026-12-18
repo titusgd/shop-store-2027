@@ -2,8 +2,126 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', 'Instrument Sans', ui-sans-serif, system-ui,
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Zen Kaku Gothic New', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', ui-sans-serif, system-ui,
+        sans-serif;
+
+    --color-bg: #f6f5f2;
+    --color-surface: #ffffff;
+    --color-surface-subtle: #eceae4;
+    --color-border: #ddd8ce;
+    --color-ink: #1f1f1d;
+    --color-ink-muted: #6b6860;
+    --color-ink-subtle: #9c988e;
+    --color-primary: #2c2a27;
+    --color-primary-hover: #44413c;
+    --color-accent: #4f6b5a;
+    --color-accent-soft: #e7eee9;
+    --color-success: #3a6b4c;
+    --color-warning: #b4691e;
+    --color-danger: #b53d3d;
+}
+
+@layer base {
+    html {
+        color-scheme: light;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-bg font-sans text-ink antialiased;
+    }
+
+    ::selection {
+        background: color-mix(in oklab, var(--color-accent) 28%, white);
+    }
+}
+
+@layer utilities {
+    .font-display {
+        font-family: var(--font-display);
+    }
+
+    .tabular-nums {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .store-container {
+        @apply mx-auto w-full max-w-[1240px] px-4 md:px-6 xl:px-8;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex h-11 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-white transition duration-300 ease-out hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+    }
+
+    .btn-ghost {
+        @apply inline-flex h-11 items-center justify-center rounded-md border border-white/55 bg-white/10 px-6 text-sm font-medium text-white backdrop-blur-sm transition duration-300 ease-out hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+    }
+
+    .reveal {
+        animation: home-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .reveal-delay-1 {
+        animation-delay: 0.12s;
+    }
+
+    .reveal-delay-2 {
+        animation-delay: 0.24s;
+    }
+
+    .reveal-delay-3 {
+        animation-delay: 0.36s;
+    }
+
+    .hero-kenburns {
+        animation: hero-kenburns 18s ease-in-out infinite alternate;
+    }
+
+    .trust-line {
+        @apply relative pl-4 before:absolute before:left-0 before:top-1 before:h-8 before:w-px before:bg-accent/40;
+    }
+}
+
+@keyframes home-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(1.25rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-kenburns {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.06);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .reveal-delay-1,
+    .reveal-delay-2,
+    .reveal-delay-3,
+    .hero-kenburns {
+        animation: none !important;
+    }
 }

@@ -9,6 +9,7 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
+                // CJK 字體改由 layout CDN 載入，避免 Vite 子集缺少繁中字形。
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
