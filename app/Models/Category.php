@@ -9,12 +9,17 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['parent_id', 'slug', 'is_active', 'sort_order'])]
+#[Fillable(['parent_id', 'slug', 'is_active', 'sort_order', 'image_path'])]
 class Category extends Model
 {
     /** @use HasFactory<CategoryFactory> */
     use HasFactory;
+
+    public const IMAGE_DISK = 'public';
+
+    public const IMAGE_DIRECTORY = 'categories';
 
     /**
      * @return array<string, string>
@@ -25,6 +30,31 @@ class Category extends Model
             'is_active' => 'boolean',
             'sort_order' => 'integer',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::deleting(function (Category $category): void {
+            $category->deleteStoredImage();
+        });
+    }
+
+    public function imageUrl(): ?string
+    {
+        if (blank($this->image_path)) {
+            return null;
+        }
+
+        return Storage::disk(self::IMAGE_DISK)->url($this->image_path);
+    }
+
+    public function deleteStoredImage(): void
+    {
+        if (blank($this->image_path)) {
+            return;
+        }
+
+        Storage::disk(self::IMAGE_DISK)->delete($this->image_path);
     }
 
     /**

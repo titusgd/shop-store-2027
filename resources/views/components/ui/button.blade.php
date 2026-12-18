@@ -24,7 +24,7 @@
     <a
         href="{{ $href }}"
         {{ $attributes->class([
-            'inline-flex items-center justify-center rounded-lg font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+            'inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
             $classes,
             $sizes,
         ]) }}
@@ -35,7 +35,7 @@
     <button
         type="{{ $type }}"
         {{ $attributes->class([
-            'inline-flex items-center justify-center rounded-lg font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+            'inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
             $classes,
             $sizes,
         ]) }}

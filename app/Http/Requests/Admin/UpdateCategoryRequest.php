@@ -38,6 +38,8 @@ class UpdateCategoryRequest extends FormRequest
             ],
             'sort_order' => ['required', 'integer', 'min:0', 'max:9999'],
             'is_active' => ['sometimes', 'boolean'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
+            'remove_image' => ['sometimes', 'boolean'],
             'translations.zh-TW.name' => ['required', 'string', 'max:120'],
             'translations.zh-TW.description' => ['nullable', 'string', 'max:2000'],
             'translations.zh-CN.name' => ['nullable', 'string', 'max:120'],
@@ -57,6 +59,9 @@ class UpdateCategoryRequest extends FormRequest
             'parent_id.exists' => '父分類必須是主分類。',
             'parent_id.not_in' => '不可將分類設為自己的子分類。',
             'sort_order.required' => '請填寫排序值。',
+            'image.image' => '請上傳有效的圖片檔。',
+            'image.mimes' => '圖片僅支援 JPEG、PNG、WebP。',
+            'image.max' => '圖片大小不可超過 2MB。',
         ];
     }
 
@@ -64,6 +69,7 @@ class UpdateCategoryRequest extends FormRequest
     {
         $this->merge([
             'is_active' => $this->boolean('is_active'),
+            'remove_image' => $this->boolean('remove_image'),
             'parent_id' => $this->filled('parent_id') ? $this->input('parent_id') : null,
             'slug' => filled($this->input('slug')) ? trim((string) $this->input('slug')) : null,
         ]);

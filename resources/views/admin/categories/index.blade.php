@@ -36,6 +36,7 @@
                 <thead class="border-b border-border bg-admin-canvas/70 text-ink-muted">
                     <tr>
                         <th class="px-5 py-3 font-medium">排序</th>
+                        <th class="px-5 py-3 font-medium">圖片</th>
                         <th class="px-5 py-3 font-medium">名稱</th>
                         <th class="px-5 py-3 font-medium">Slug</th>
                         <th class="px-5 py-3 font-medium">層級</th>
@@ -48,6 +49,17 @@
                     @forelse ($categories as $category)
                         <tr class="border-b border-border/70 last:border-b-0">
                             <td class="px-5 py-4 tabular-nums text-ink-muted">{{ $category->sort_order }}</td>
+                            <td class="px-5 py-4">
+                                @if ($category->imageUrl())
+                                    <img
+                                        src="{{ $category->imageUrl() }}"
+                                        alt="{{ $category->translatedName() }}"
+                                        class="size-12 rounded-lg object-cover ring-1 ring-border"
+                                    >
+                                @else
+                                    <span class="inline-flex size-12 items-center justify-center rounded-lg bg-admin-canvas text-xs text-ink-subtle ring-1 ring-border">無</span>
+                                @endif
+                            </td>
                             <td class="px-5 py-4">
                                 <p class="font-medium text-ink">{{ $category->translatedName() }}</p>
                                 @if ($zhCn = $category->translation('zh-CN')?->name)
@@ -68,17 +80,17 @@
                                     </span>
                                 @endif
                             </td>
-                            <td class="px-5 py-4">
+                            <td class="px-5 py-4 whitespace-nowrap">
                                 <x-ui.badge :tone="$category->is_active ? 'success' : 'danger'">
                                     {{ $category->is_active ? '啟用' : '停用' }}
                                 </x-ui.badge>
                             </td>
                             <td class="px-5 py-4 tabular-nums text-ink-muted">{{ $category->products_count }}</td>
-                            <td class="px-5 py-4">
+                            <td class="px-5 py-4 whitespace-nowrap">
                                 @php
                                     $toggleLabel = $category->is_active ? '停用' : '啟用';
                                 @endphp
-                                <div class="flex justify-end gap-2">
+                                <div class="flex flex-nowrap items-center justify-end gap-2">
                                     <x-ui.button
                                         href="{{ route('admin.categories.edit', $category) }}"
                                         variant="ghost"
@@ -89,6 +101,7 @@
                                     <form
                                         method="POST"
                                         action="{{ route('admin.categories.toggle-active', $category) }}"
+                                        class="shrink-0"
                                         onsubmit="return confirm(@js('確定要'.$toggleLabel.'此分類？'))"
                                     >
                                         @csrf
@@ -103,6 +116,7 @@
                                     <form
                                         method="POST"
                                         action="{{ route('admin.categories.destroy', $category) }}"
+                                        class="shrink-0"
                                         onsubmit="return confirm(@js('確定刪除分類「'.$category->translatedName().'」？'))"
                                     >
                                         @csrf
@@ -114,7 +128,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-5 py-16 text-center text-ink-muted">
+                            <td colspan="8" class="px-5 py-16 text-center text-ink-muted">
                                 尚未建立分類，或找不到符合條件的結果。
                             </td>
                         </tr>
