@@ -6,8 +6,8 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', 'Instrument Sans', ui-sans-serif, system-ui,
-        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Noto Sans TC', 'Inter', 'Microsoft JhengHei', 'PingFang TC', 'Instrument Sans', ui-sans-serif,
+        system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     --font-display: 'Zen Maru Gothic', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', ui-sans-serif, system-ui,
         sans-serif;
 
@@ -26,6 +26,10 @@
     --color-success: #3a6b4c;
     --color-warning: #b4691e;
     --color-danger: #b53d3d;
+
+    /* 後台工作區（與前台和諧但偏效率操作） */
+    --color-admin-sidebar: #1f1f1d;
+    --color-admin-canvas: #f6f5f2;
 }
 
 @layer base {

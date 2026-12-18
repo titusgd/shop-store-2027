@@ -1,0 +1,33 @@
+<?php
+
+namespace Tests\Feature\Admin;
+
+use App\Enums\AdminRole;
+use App\Models\Admin;
+use App\Models\Currency;
+use App\Models\OfflinePaymentAccount;
+use App\Models\ShippingZone;
+use App\Models\SystemSetting;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class FoundationSeederTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_foundation_seeders_are_idempotent(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertSame(1, Admin::query()->where('email', 'admin@miaozhua.test')->count());
+        $this->assertSame(AdminRole::SuperAdmin, Admin::query()->where('email', 'admin@miaozhua.test')->first()->role);
+        $this->assertSame(2, Currency::query()->count());
+        $this->assertSame(4, ShippingZone::query()->count());
+        $this->assertSame(3, SystemSetting::query()->count());
+        $this->assertSame(2, OfflinePaymentAccount::query()->count());
+        $this->assertFalse(ShippingZone::query()->where('code', 'OVERSEAS_OTHER')->value('is_active'));
+        $this->assertSame('48', SystemSetting::getValue('payment_due_hours'));
+    }
+}
