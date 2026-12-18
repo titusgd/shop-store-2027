@@ -25,6 +25,8 @@ class EnsureAdminIsActive
                 ->withErrors(['email' => '此管理者帳號已停用，請聯繫超級管理者。']);
         }
 
+        Auth::shouldUse('admin');
+
         return $next($request);
     }
 }
