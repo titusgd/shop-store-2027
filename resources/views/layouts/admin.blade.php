@@ -33,14 +33,12 @@
                 <x-admin.topbar />
 
                 <main class="flex-1 px-4 py-6 md:px-6 lg:px-8">
-                    @if (session('status'))
-                        <x-ui.toast :message="session('status')" class="mb-4" />
-                    @endif
-
                     @yield('content')
                 </main>
             </div>
         </div>
+
+        <x-admin.flash-toasts />
 
         <div
             data-admin-overlay

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ComingSoonController;
@@ -23,6 +24,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', DashboardController::class)->name('dashboard');
 
         Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
+        Route::get('categories/create', [CategoryController::class, 'create'])->name('categories.create');
+        Route::post('categories', [CategoryController::class, 'store'])->name('categories.store');
+        Route::get('categories/{category}/edit', [CategoryController::class, 'edit'])->name('categories.edit');
+        Route::put('categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
+        Route::delete('categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+        Route::post('categories/{category}/toggle-active', [CategoryController::class, 'toggleActive'])
+            ->name('categories.toggle-active');
+
         Route::get('products', [ProductController::class, 'index'])->name('products.index');
         Route::get('orders', ComingSoonController::class)->name('orders.index');
 
@@ -31,7 +40,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('currencies', ComingSoonController::class)->name('currencies.index');
             Route::get('payment-accounts', ComingSoonController::class)->name('payment-accounts.index');
             Route::get('settings', ComingSoonController::class)->name('settings.index');
-            Route::get('admins', ComingSoonController::class)->name('admins.index');
+
+            Route::get('admins', [AdminController::class, 'index'])->name('admins.index');
+            Route::get('admins/create', [AdminController::class, 'create'])->name('admins.create');
+            Route::post('admins', [AdminController::class, 'store'])->name('admins.store');
+            Route::get('admins/{admin}/edit', [AdminController::class, 'edit'])->name('admins.edit');
+            Route::put('admins/{admin}', [AdminController::class, 'update'])->name('admins.update');
+            Route::post('admins/{admin}/toggle-active', [AdminController::class, 'toggleActive'])
+                ->name('admins.toggle-active');
 
             Route::get('locales', [LocaleController::class, 'index'])->name('locales.index');
             Route::get('locales/create', [LocaleController::class, 'create'])->name('locales.create');

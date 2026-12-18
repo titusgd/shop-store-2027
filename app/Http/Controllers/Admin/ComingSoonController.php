@@ -32,10 +32,6 @@ class ComingSoonController extends Controller
             'title' => 'admin.modules.settings.title',
             'description' => 'admin.modules.settings.description',
         ],
-        'admin.admins.index' => [
-            'title' => 'admin.modules.admins.title',
-            'description' => 'admin.modules.admins.description',
-        ],
     ];
 
     public function __invoke(Request $request): View
