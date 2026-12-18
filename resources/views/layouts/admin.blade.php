@@ -38,5 +38,7 @@
             class="fixed inset-0 z-30 hidden bg-ink/40 lg:hidden"
             aria-hidden="true"
         ></div>
+
+        @stack('scripts')
     </body>
 </html>

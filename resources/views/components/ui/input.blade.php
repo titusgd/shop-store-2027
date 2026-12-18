@@ -7,7 +7,9 @@
 
 @php
     $id = $attributes->get('id', $name);
-    $hasError = $errors->has($name);
+    $errorKey = str_replace(['[', ']'], ['.', ''], $name);
+    $errorKey = str_replace('..', '.', trim($errorKey, '.'));
+    $hasError = $errors->has($name) || $errors->has($errorKey);
 @endphp
 
 <div {{ $attributes->only('class')->class(['space-y-1.5']) }}>
@@ -27,7 +29,7 @@
     >
 
     @if ($hasError)
-        <p class="text-xs text-danger">{{ $errors->first($name) }}</p>
+        <p class="text-xs text-danger">{{ $errors->first($name) ?: $errors->first($errorKey) }}</p>
     @elseif ($help)
         <p class="text-xs text-ink-muted">{{ $help }}</p>
     @endif
