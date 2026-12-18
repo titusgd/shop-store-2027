@@ -57,6 +57,22 @@ class AdminManagementTest extends TestCase
             'role' => AdminRole::Operator->value,
             'is_active' => 1,
         ]);
+
+        $this->actingAs($superAdmin, 'admin')
+            ->followingRedirects()
+            ->post(route('admin.admins.store'), [
+                'name' => '另一位營運',
+                'email' => 'operator2@miaozhua.test',
+                'password' => 'password123',
+                'password_confirmation' => 'password123',
+                'role' => AdminRole::Operator->value,
+                'is_active' => '1',
+            ])
+            ->assertOk()
+            ->assertSee('已新增管理者帳號。', false)
+            ->assertSee('data-flash-toast', false)
+            ->assertSee('data-duration="5000"', false)
+            ->assertSee('aria-label="關閉提示"', false);
     }
 
     public function test_super_admin_can_update_role_and_password(): void

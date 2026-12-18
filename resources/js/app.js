@@ -63,3 +63,31 @@ if (adminShell) {
         }
     });
 }
+
+document.querySelectorAll('[data-flash-toast]').forEach((toast) => {
+    let closed = false;
+    let timerId = null;
+
+    const closeToast = () => {
+        if (closed) {
+            return;
+        }
+
+        closed = true;
+
+        if (timerId !== null) {
+            window.clearTimeout(timerId);
+        }
+
+        toast.classList.add('opacity-0', '-translate-y-1');
+        window.setTimeout(() => toast.remove(), 200);
+    };
+
+    toast.querySelector('[data-flash-toast-close]')?.addEventListener('click', closeToast);
+
+    const duration = Number(toast.dataset.duration || 0);
+
+    if (duration > 0) {
+        timerId = window.setTimeout(closeToast, duration);
+    }
+});
