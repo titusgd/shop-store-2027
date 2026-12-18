@@ -34,10 +34,10 @@ class UpdateLocaleRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => '請填寫後台顯示名稱。',
-            'native_name.required' => '請填寫原生名稱。',
-            'short_label.required' => '請填寫短標籤。',
-            'sort_order.required' => '請填寫排序。',
+            'name.required' => __('admin.locales.validation.name_required'),
+            'native_name.required' => __('admin.locales.validation.native_required'),
+            'short_label.required' => __('admin.locales.validation.short_required'),
+            'sort_order.required' => __('admin.locales.validation.sort_required'),
         ];
     }
 
@@ -57,7 +57,7 @@ class UpdateLocaleRequest extends FormRequest
             $nextActive = $this->boolean('is_active');
 
             if ($locale->is_default && ! $nextActive) {
-                $validator->errors()->add('is_active', '預設語系不可停用。');
+                $validator->errors()->add('is_active', __('admin.locales.cannot_disable_default'));
             }
 
             if (
@@ -65,7 +65,7 @@ class UpdateLocaleRequest extends FormRequest
                 && ! $nextActive
                 && ! Locale::query()->active()->whereKeyNot($locale->id)->exists()
             ) {
-                $validator->errors()->add('is_active', '系統至少需保留一個啟用中的語系。');
+                $validator->errors()->add('is_active', __('admin.locales.need_one_active'));
             }
         });
     }

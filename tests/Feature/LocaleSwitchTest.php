@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Admin;
 use App\Models\Locale;
 use App\Services\LocaleService;
 use Database\Seeders\LocaleSeeder;
@@ -79,10 +80,52 @@ class LocaleSwitchTest extends TestCase
 
         $this->withSession([LocaleService::SESSION_KEY => 'zh-CN'])
             ->get(route('home'))
-            ->assertOk();
+            ->assertOk()
+            ->assertSee('打开菜单', false)
+            ->assertSee('耳环', false)
+            ->assertSee('项链', false)
+            ->assertSee('切换语言', false);
 
         $this->assertSame('zh_CN', App::getLocale());
         $this->assertSame(__('store.cart'), '购物车');
+    }
+
+    public function test_locale_switch_reloads_admin_ui_strings(): void
+    {
+        $this->seed(LocaleSeeder::class);
+
+        $this->get(route('locale.switch', [
+            'locale' => 'zh-CN',
+            'redirect' => route('admin.login'),
+        ]))
+            ->assertRedirect(route('admin.login'))
+            ->assertSessionHas(LocaleService::SESSION_KEY, 'zh-CN');
+
+        $this->withSession([LocaleService::SESSION_KEY => 'zh-CN'])
+            ->get(route('admin.login'))
+            ->assertOk()
+            ->assertSee('喵爪后台登录', false)
+            ->assertSee('登录后台', false)
+            ->assertDontSee('喵爪後台登入', false);
+
+        $this->assertSame('zh_CN', App::getLocale());
+    }
+
+    public function test_locale_switch_updates_admin_sidebar_after_login(): void
+    {
+        $this->seed(LocaleSeeder::class);
+
+        $admin = Admin::factory()->superAdmin()->create();
+
+        $this->actingAs($admin, 'admin')
+            ->withSession([LocaleService::SESSION_KEY => 'zh-CN'])
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('仪表板', false)
+            ->assertSee('运营总览', false)
+            ->assertSee('系统设置', false)
+            ->assertSee('语言', false)
+            ->assertDontSee('營運總覽', false);
     }
 
     public function test_unsupported_locale_returns_not_found(): void

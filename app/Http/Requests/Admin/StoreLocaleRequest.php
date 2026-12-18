@@ -35,14 +35,14 @@ class StoreLocaleRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'code.required' => '請填寫語系代碼。',
-            'code.regex' => '語系代碼格式須如 zh-TW、en。',
-            'code.unique' => '此語系代碼已存在。',
-            'laravel_locale.required' => '請填寫 Laravel locale。',
-            'laravel_locale.regex' => 'Laravel locale 格式須如 zh_TW、en。',
-            'name.required' => '請填寫後台顯示名稱。',
-            'native_name.required' => '請填寫原生名稱。',
-            'short_label.required' => '請填寫短標籤。',
+            'code.required' => __('admin.locales.validation.code_required'),
+            'code.regex' => __('admin.locales.validation.code_regex'),
+            'code.unique' => __('admin.locales.validation.code_unique'),
+            'laravel_locale.required' => __('admin.locales.validation.laravel_required'),
+            'laravel_locale.regex' => __('admin.locales.validation.laravel_regex'),
+            'name.required' => __('admin.locales.validation.name_required'),
+            'native_name.required' => __('admin.locales.validation.native_required'),
+            'short_label.required' => __('admin.locales.validation.short_required'),
         ];
     }
 

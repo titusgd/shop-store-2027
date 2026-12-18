@@ -8,7 +8,7 @@
 @endphp
 
 <div {{ $attributes->class(['space-y-4']) }} data-locale-tabs data-locale-tabs-name="{{ $name }}">
-    <div class="flex flex-wrap gap-2 border-b border-border pb-2" role="tablist" aria-label="內容語系">
+    <div class="flex flex-wrap gap-2 border-b border-border pb-2" role="tablist" aria-label="{{ __('admin.locales.content_tabs_aria') }}">
         @foreach ($locales as $locale)
             <button
                 type="button"

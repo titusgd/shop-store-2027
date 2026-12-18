@@ -12,27 +12,27 @@ class DashboardController extends Controller
         return view('admin.dashboard', [
             'stats' => [
                 [
-                    'label' => '待對帳訂單',
+                    'label' => __('admin.dashboard.stats.pending_payment'),
                     'value' => '—',
-                    'hint' => '訂單模組上線後顯示',
+                    'hint' => __('admin.dashboard.hints.orders_later'),
                     'tone' => 'warning',
                 ],
                 [
-                    'label' => '待出貨訂單',
+                    'label' => __('admin.dashboard.stats.pending_shipment'),
                     'value' => '—',
-                    'hint' => '訂單模組上線後顯示',
+                    'hint' => __('admin.dashboard.hints.orders_later'),
                     'tone' => 'accent',
                 ],
                 [
-                    'label' => '低庫存 SKU',
+                    'label' => __('admin.dashboard.stats.low_stock'),
                     'value' => '—',
-                    'hint' => '商品庫存模組上線後顯示',
+                    'hint' => __('admin.dashboard.hints.inventory_later'),
                     'tone' => 'danger',
                 ],
                 [
-                    'label' => '本月已收款（TWD）',
+                    'label' => __('admin.dashboard.stats.month_revenue'),
                     'value' => '—',
-                    'hint' => '以 grand_total_twd 彙總',
+                    'hint' => __('admin.dashboard.hints.revenue_agg'),
                     'tone' => 'success',
                 ],
             ],

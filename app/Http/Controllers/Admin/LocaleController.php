@@ -46,7 +46,7 @@ class LocaleController extends Controller
 
         return redirect()
             ->route('admin.locales.index')
-            ->with('status', '已新增語系。');
+            ->with('status', __('admin.locales.created'));
     }
 
     public function edit(Locale $locale): View
@@ -76,17 +76,17 @@ class LocaleController extends Controller
 
         return redirect()
             ->route('admin.locales.index')
-            ->with('status', "已更新語系「{$locale->name}」。");
+            ->with('status', __('admin.locales.updated', ['name' => $locale->name]));
     }
 
     public function toggleActive(Locale $locale): RedirectResponse
     {
         if ($locale->is_default) {
-            return back()->with('error', '預設語系不可停用。');
+            return back()->with('error', __('admin.locales.cannot_disable_default'));
         }
 
         if ($locale->is_active && Locale::query()->active()->whereKeyNot($locale->id)->doesntExist()) {
-            return back()->with('error', '系統至少需保留一個啟用中的語系。');
+            return back()->with('error', __('admin.locales.need_one_active'));
         }
 
         $locale->update(['is_active' => ! $locale->is_active]);
@@ -95,8 +95,8 @@ class LocaleController extends Controller
         return back()->with(
             'status',
             $locale->is_active
-                ? "已啟用語系「{$locale->name}」。"
-                : "已停用語系「{$locale->name}」。",
+                ? __('admin.locales.enabled', ['name' => $locale->name])
+                : __('admin.locales.disabled', ['name' => $locale->name]),
         );
     }
 }

@@ -1,18 +1,16 @@
 @extends('layouts.admin')
 
-@section('title', '語系管理')
-@section('page_heading', '語系管理')
-@section('page_subheading', '前台切換與內容翻譯 Tab')
+@section('title', __('admin.locales.title'))
+@section('page_heading', __('admin.locales.heading'))
+@section('page_subheading', __('admin.locales.subheading'))
 
 @section('content')
     <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-            <h1 class="text-2xl font-semibold tracking-tight text-ink">語系管理</h1>
-            <p class="mt-1 text-sm text-ink-muted">
-                管理前台可切換語系，並作為後台內容翻譯 Tab 的來源。預設語系與內容必填語系請謹慎調整。
-            </p>
+            <h1 class="text-2xl font-semibold tracking-tight text-ink">{{ __('admin.locales.heading') }}</h1>
+            <p class="mt-1 text-sm text-ink-muted">{{ __('admin.locales.intro') }}</p>
         </div>
-        <x-ui.button href="{{ route('admin.locales.create') }}">新增語系</x-ui.button>
+        <x-ui.button href="{{ route('admin.locales.create') }}">{{ __('admin.locales.add') }}</x-ui.button>
     </div>
 
     @if (session('error'))
@@ -24,13 +22,13 @@
             <table class="min-w-full text-left text-sm">
                 <thead class="border-b border-border bg-admin-canvas/70 text-ink-muted">
                     <tr>
-                        <th class="px-5 py-3 font-medium">排序</th>
-                        <th class="px-5 py-3 font-medium">代碼</th>
-                        <th class="px-5 py-3 font-medium">名稱</th>
-                        <th class="px-5 py-3 font-medium">短標籤</th>
-                        <th class="px-5 py-3 font-medium">標記</th>
-                        <th class="px-5 py-3 font-medium">狀態</th>
-                        <th class="px-5 py-3 font-medium text-right">操作</th>
+                        <th class="px-5 py-3 font-medium">{{ __('admin.locales.sort') }}</th>
+                        <th class="px-5 py-3 font-medium">{{ __('admin.locales.code') }}</th>
+                        <th class="px-5 py-3 font-medium">{{ __('admin.locales.name') }}</th>
+                        <th class="px-5 py-3 font-medium">{{ __('admin.locales.short_label') }}</th>
+                        <th class="px-5 py-3 font-medium">{{ __('admin.locales.flags') }}</th>
+                        <th class="px-5 py-3 font-medium">{{ __('admin.common.status') }}</th>
+                        <th class="px-5 py-3 font-medium text-right">{{ __('admin.common.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -46,16 +44,16 @@
                             <td class="px-5 py-4">
                                 <div class="flex flex-wrap gap-1">
                                     @if ($locale->is_default)
-                                        <x-ui.badge tone="accent">預設</x-ui.badge>
+                                        <x-ui.badge tone="accent">{{ __('admin.locales.default_badge') }}</x-ui.badge>
                                     @endif
                                     @if ($locale->is_content_required)
-                                        <x-ui.badge tone="warning">內容必填</x-ui.badge>
+                                        <x-ui.badge tone="warning">{{ __('admin.locales.required_badge') }}</x-ui.badge>
                                     @endif
                                 </div>
                             </td>
                             <td class="px-5 py-4">
                                 <x-ui.badge :tone="$locale->is_active ? 'success' : 'danger'">
-                                    {{ $locale->is_active ? '啟用' : '停用' }}
+                                    {{ $locale->is_active ? __('admin.common.active') : __('admin.common.inactive') }}
                                 </x-ui.badge>
                             </td>
                             <td class="px-5 py-4">
@@ -65,10 +63,13 @@
                                         variant="ghost"
                                         size="sm"
                                     >
-                                        編輯
+                                        {{ __('admin.common.edit') }}
                                     </x-ui.button>
                                     @php
-                                        $toggleConfirm = ($locale->is_active ? '確定停用' : '確定啟用').'語系「'.$locale->name.'」？';
+                                        $toggleConfirm = __(
+                                            $locale->is_active ? 'admin.locales.confirm_disable' : 'admin.locales.confirm_enable',
+                                            ['name' => $locale->name],
+                                        );
                                     @endphp
                                     <form
                                         method="POST"
@@ -82,7 +83,7 @@
                                             variant="secondary"
                                             :disabled="$locale->is_default"
                                         >
-                                            {{ $locale->is_active ? '停用' : '啟用' }}
+                                            {{ $locale->is_active ? __('admin.common.disable') : __('admin.common.enable') }}
                                         </x-ui.button>
                                     </form>
                                 </div>

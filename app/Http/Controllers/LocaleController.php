@@ -15,7 +15,7 @@ class LocaleController extends Controller
         $locales->remember($request, $locale);
         $locales->apply($locale);
 
-        $redirectTo = url()->previous(route('home'));
+        $redirectTo = $this->resolveRedirectTarget($request);
 
         return redirect()
             ->to($redirectTo)
@@ -30,5 +30,42 @@ class LocaleController extends Controller
                 false,
                 'lax',
             ));
+    }
+
+    private function resolveRedirectTarget(Request $request): string
+    {
+        $fallback = $request->is('admin') || $request->is('admin/*')
+            ? route('admin.dashboard')
+            : route('home');
+
+        $candidate = $request->query('redirect');
+
+        if (! is_string($candidate) || $candidate === '') {
+            $candidate = url()->previous($fallback);
+        }
+
+        if (! $this->isSafeInternalRedirect($request, $candidate)) {
+            return $fallback;
+        }
+
+        // Never bounce back onto the switch endpoint itself.
+        if (str_contains(parse_url($candidate, PHP_URL_PATH) ?? '', '/locale/')) {
+            return $fallback;
+        }
+
+        return $candidate;
+    }
+
+    private function isSafeInternalRedirect(Request $request, string $url): bool
+    {
+        if (str_starts_with($url, '/')) {
+            return ! str_starts_with($url, '//');
+        }
+
+        if (! filter_var($url, FILTER_VALIDATE_URL)) {
+            return false;
+        }
+
+        return str_starts_with(rtrim($url, '/'), rtrim($request->root(), '/'));
     }
 }

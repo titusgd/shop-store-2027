@@ -19,4 +19,15 @@ return [
     ],
     'locale_label' => '語系',
     'switch_locale' => '切換語系',
+    'open_menu' => '開啟選單',
+    'main_nav' => '主選單',
+    'mobile_nav' => '手機選單',
+    'search' => '搜尋商品',
+    'nav' => [
+        'new' => '新品',
+        'earrings' => '耳環',
+        'necklace' => '項鍊',
+        'hair' => '髮飾',
+        'guide' => '購物須知',
+    ],
 ];

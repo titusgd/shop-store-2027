@@ -10,8 +10,8 @@ enum AdminRole: string
     public function label(): string
     {
         return match ($this) {
-            self::SuperAdmin => '超級管理者',
-            self::Operator => '營運人員',
+            self::SuperAdmin => __('admin.roles.super_admin'),
+            self::Operator => __('admin.roles.operator'),
         };
     }
 }

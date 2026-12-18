@@ -10,7 +10,7 @@
             class="inline-flex size-10 items-center justify-center rounded-lg border border-border bg-surface text-ink lg:hidden"
             aria-expanded="false"
             aria-controls="admin-sidebar"
-            aria-label="開啟選單"
+            aria-label="{{ __('admin.open_menu') }}"
         >
             <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
@@ -18,12 +18,14 @@
         </button>
 
         <div>
-            <p class="text-sm font-medium text-ink">@yield('page_heading', '儀表板')</p>
-            <p class="text-xs text-ink-muted">@yield('page_subheading', '喵爪營運後台')</p>
+            <p class="text-sm font-medium text-ink">@yield('page_heading', __('admin.common.default_heading'))</p>
+            <p class="text-xs text-ink-muted">@yield('page_subheading', __('admin.common.default_subheading'))</p>
         </div>
     </div>
 
     <div class="flex items-center gap-3">
+        <x-locale-switcher compact class="hidden sm:inline-flex" />
+
         <div class="hidden text-right sm:block">
             <p class="text-sm font-medium text-ink">{{ $admin?->name }}</p>
             <p class="text-xs text-ink-muted">{{ $admin?->role->label() }}</p>
@@ -31,7 +33,7 @@
 
         <form method="POST" action="{{ route('admin.logout') }}">
             @csrf
-            <x-ui.button type="submit" variant="ghost" size="sm">登出</x-ui.button>
+            <x-ui.button type="submit" variant="ghost" size="sm">{{ __('admin.logout') }}</x-ui.button>
         </form>
     </div>
 </header>

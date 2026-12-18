@@ -1,10 +1,10 @@
 @php
     $navItems = [
-        ['label' => '新品', 'href' => '#featured'],
-        ['label' => '耳環', 'href' => '#categories'],
-        ['label' => '項鍊', 'href' => '#categories'],
-        ['label' => '髮飾', 'href' => '#categories'],
-        ['label' => '購物須知', 'href' => '#trust'],
+        ['label' => __('store.nav.new'), 'href' => '#featured'],
+        ['label' => __('store.nav.earrings'), 'href' => '#categories'],
+        ['label' => __('store.nav.necklace'), 'href' => '#categories'],
+        ['label' => __('store.nav.hair'), 'href' => '#categories'],
+        ['label' => __('store.nav.guide'), 'href' => '#trust'],
     ];
 @endphp
 
@@ -20,7 +20,7 @@
                 data-nav-toggle
                 aria-expanded="false"
                 aria-controls="mobile-nav"
-                aria-label="開啟選單"
+                aria-label="{{ __('store.open_menu') }}"
             >
                 <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                     <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -31,7 +31,7 @@
                 {{ config('app.name', '喵爪') }}
             </a>
 
-            <nav class="hidden items-center gap-6 xl:flex" aria-label="主選單">
+            <nav class="hidden items-center gap-6 xl:flex" aria-label="{{ __('store.main_nav') }}">
                 @foreach ($navItems as $item)
                     <a href="{{ $item['href'] }}" class="text-sm text-ink-muted transition hover:text-accent">
                         {{ $item['label'] }}
@@ -48,7 +48,7 @@
             <a
                 href="#featured"
                 class="inline-flex size-11 items-center justify-center rounded-full text-ink transition hover:bg-surface-subtle"
-                aria-label="搜尋商品"
+                aria-label="{{ __('store.search') }}"
             >
                 <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                     <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.5" />
@@ -59,7 +59,7 @@
             <a
                 href="#featured"
                 class="relative inline-flex size-11 items-center justify-center rounded-full text-ink transition hover:bg-surface-subtle"
-                aria-label="購物車"
+                aria-label="{{ __('store.cart') }}"
             >
                 <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                     <path d="M3.5 4.5h1.4l1.2 8.2h8.3l1.4-5.8H6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -77,13 +77,15 @@
         data-mobile-nav
         hidden
     >
-        <nav class="store-container flex flex-col gap-1 py-3" aria-label="手機選單">
+        <nav class="store-container flex flex-col gap-1 py-3" aria-label="{{ __('store.mobile_nav') }}">
             @foreach ($navItems as $item)
                 <a href="{{ $item['href'] }}" class="rounded-full px-3 py-3 text-sm text-ink hover:bg-surface-subtle" data-nav-link>
                     {{ $item['label'] }}
                 </a>
             @endforeach
-            <p class="px-3 py-2 text-xs text-ink-subtle">語系／幣別切換將於後續版本開放</p>
+            <div class="px-3 py-2">
+                <x-storefront.locale-switcher />
+            </div>
         </nav>
     </div>
 </header>

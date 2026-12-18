@@ -23,22 +23,22 @@ class LoginController extends Controller
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
         ], [
-            'email.required' => '請輸入 Email。',
-            'email.email' => 'Email 格式不正確。',
-            'password.required' => '請輸入密碼。',
+            'email.required' => __('admin.login.email_required'),
+            'email.email' => __('admin.login.email_invalid'),
+            'password.required' => __('admin.login.password_required'),
         ]);
 
         $admin = Admin::query()->where('email', $credentials['email'])->first();
 
         if ($admin !== null && ! $admin->is_active) {
             throw ValidationException::withMessages([
-                'email' => '此管理者帳號已停用，請聯繫超級管理者。',
+                'email' => __('admin.login.inactive'),
             ]);
         }
 
         if (! Auth::guard('admin')->attempt($credentials, $request->boolean('remember'))) {
             throw ValidationException::withMessages([
-                'email' => 'Email 或密碼不正確。',
+                'email' => __('admin.login.failed'),
             ]);
         }
 
