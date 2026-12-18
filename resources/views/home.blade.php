@@ -4,12 +4,9 @@
 
 @section('content')
     @php
-        $categories = [
-            ['name' => '耳環', 'note' => '貓耳／毛球耳飾', 'tone' => 'bg-[#ead5d8]'],
-            ['name' => '項鍊', 'note' => '鈴鐺與鎖骨鏈', 'tone' => 'bg-[#e4d8d1]'],
-            ['name' => '髮飾', 'note' => '爪印夾與髮圈', 'tone' => 'bg-[#e8d9c8]'],
-            ['name' => '胸針／戒指', 'note' => '喵星人小配件', 'tone' => 'bg-[#e6d4d9]'],
-        ];
+        /** @var \Illuminate\Support\Collection<int, \App\Models\Category> $categories */
+        /** @var string $categoryLocale */
+        /** @var list<string> $categoryTones */
 
         $products = [
             [
@@ -85,19 +82,30 @@
             </div>
 
             <div class="mt-8 flex gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:pb-0">
-                @foreach ($categories as $category)
+                @forelse ($categories as $index => $category)
+                    @php
+                        $name = $category->translatedName($categoryLocale);
+                        $note = $category->translation($categoryLocale)?->description
+                            ?? $category->translation('zh-TW')?->description;
+                        $tone = $categoryTones[$index % count($categoryTones)];
+                    @endphp
                     <a
+                        id="category-{{ $category->slug }}"
                         href="#featured"
                         class="group min-w-[70%] shrink-0 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:min-w-[45%] md:min-w-0"
                     >
-                        <div class="{{ $category['tone'] }} aspect-[4/5] overflow-hidden rounded-2xl transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_12px_28px_rgba(58,47,53,0.08)]">
+                        <div class="{{ $tone }} aspect-[4/5] overflow-hidden rounded-2xl transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_12px_28px_rgba(58,47,53,0.08)]">
                             <div class="flex h-full flex-col justify-end p-5">
-                                <span class="font-display text-lg font-semibold text-ink">{{ $category['name'] }}</span>
-                                <span class="mt-1 text-sm text-ink-muted">{{ $category['note'] }}</span>
+                                <span class="font-display text-lg font-semibold text-ink">{{ $name }}</span>
+                                @if (filled($note))
+                                    <span class="mt-1 text-sm text-ink-muted">{{ $note }}</span>
+                                @endif
                             </div>
                         </div>
                     </a>
-                @endforeach
+                @empty
+                    <p class="text-sm text-ink-muted">目前尚未開放分類，請稍後再來逛逛。</p>
+                @endforelse
             </div>
         </div>
     </section>
