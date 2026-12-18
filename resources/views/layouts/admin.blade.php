@@ -30,6 +30,10 @@
                         <x-ui.toast :message="session('status')" class="mb-4" />
                     @endif
 
+                    @if (session('error'))
+                        <x-ui.toast :message="session('error')" tone="danger" class="mb-4" />
+                    @endif
+
                     @yield('content')
                 </main>
             </div>
@@ -40,5 +44,7 @@
             class="fixed inset-0 z-30 hidden bg-ink/40 lg:hidden"
             aria-hidden="true"
         ></div>
+
+        @stack('scripts')
     </body>
 </html>
