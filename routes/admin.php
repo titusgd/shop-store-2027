@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ComingSoonController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\LocaleController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Middleware\EnsureAdminIsActive;
 use App\Http\Middleware\EnsureSuperAdmin;
@@ -47,6 +48,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::put('admins/{admin}', [AdminController::class, 'update'])->name('admins.update');
             Route::post('admins/{admin}/toggle-active', [AdminController::class, 'toggleActive'])
                 ->name('admins.toggle-active');
+
+            Route::get('locales', [LocaleController::class, 'index'])->name('locales.index');
+            Route::get('locales/create', [LocaleController::class, 'create'])->name('locales.create');
+            Route::post('locales', [LocaleController::class, 'store'])->name('locales.store');
+            Route::get('locales/{locale}/edit', [LocaleController::class, 'edit'])->name('locales.edit');
+            Route::put('locales/{locale}', [LocaleController::class, 'update'])->name('locales.update');
+            Route::post('locales/{locale}/toggle-active', [LocaleController::class, 'toggleActive'])
+                ->name('locales.toggle-active');
         });
     });
 });

@@ -1,31 +1,31 @@
 @extends('layouts.admin')
 
-@section('title', '商品分類')
-@section('page_heading', '商品分類')
-@section('page_subheading', '多語系分類管理')
+@section('title', __('admin.categories.title'))
+@section('page_heading', __('admin.categories.heading'))
+@section('page_subheading', __('admin.categories.subheading'))
 
 @section('content')
     <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-            <h1 class="text-2xl font-semibold tracking-tight text-ink">分類管理</h1>
-            <p class="mt-1 text-sm text-ink-muted">支援一至兩層分類、排序、啟停用與繁／簡翻譯。</p>
+            <h1 class="text-2xl font-semibold tracking-tight text-ink">{{ __('admin.categories.manage') }}</h1>
+            <p class="mt-1 text-sm text-ink-muted">{{ __('admin.categories.hint') }}</p>
         </div>
-        <x-ui.button href="{{ route('admin.categories.create') }}">新增分類</x-ui.button>
+        <x-ui.button href="{{ route('admin.categories.create') }}">{{ __('admin.categories.add') }}</x-ui.button>
     </div>
 
     <form method="GET" action="{{ route('admin.categories.index') }}" class="mb-4 flex flex-wrap gap-3">
         <div class="min-w-[240px] flex-1">
             <x-ui.input
                 name="q"
-                label="搜尋"
+                :label="__('admin.categories.search')"
                 :value="$search"
-                placeholder="名稱或 slug"
+                :placeholder="__('admin.categories.search_placeholder')"
             />
         </div>
         <div class="flex items-end gap-2">
-            <x-ui.button type="submit" variant="secondary">搜尋</x-ui.button>
+            <x-ui.button type="submit" variant="secondary">{{ __('admin.categories.search') }}</x-ui.button>
             @if ($search !== '')
-                <x-ui.button href="{{ route('admin.categories.index') }}" variant="ghost">清除</x-ui.button>
+                <x-ui.button href="{{ route('admin.categories.index') }}" variant="ghost">{{ __('admin.categories.clear') }}</x-ui.button>
             @endif
         </div>
     </form>

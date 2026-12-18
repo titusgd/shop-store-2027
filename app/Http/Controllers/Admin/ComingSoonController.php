@@ -13,24 +13,24 @@ class ComingSoonController extends Controller
      */
     private array $modules = [
         'admin.orders.index' => [
-            'title' => '訂單對帳與出貨',
-            'description' => '待對帳、確認收款、退回重填、出貨與取消將於階段三實作。',
+            'title' => 'admin.modules.orders.title',
+            'description' => 'admin.modules.orders.description',
         ],
         'admin.shipping-zones.index' => [
-            'title' => '配送區域與運費',
-            'description' => '四區分區運費與 auto_complete_days 設定頁即將補上。',
+            'title' => 'admin.modules.shipping_zones.title',
+            'description' => 'admin.modules.shipping_zones.description',
         ],
         'admin.currencies.index' => [
-            'title' => '幣別與匯率',
-            'description' => 'TWD／CNY 匯率維護介面即將補上（資料表與 Seeder 已就緒）。',
+            'title' => 'admin.modules.currencies.title',
+            'description' => 'admin.modules.currencies.description',
         ],
         'admin.payment-accounts.index' => [
-            'title' => '線下收款帳戶',
-            'description' => '依幣別維護銀行帳號與收款 QR Code 的 CRUD 即將補上。',
+            'title' => 'admin.modules.payment_accounts.title',
+            'description' => 'admin.modules.payment_accounts.description',
         ],
         'admin.settings.index' => [
-            'title' => '系統參數',
-            'description' => '付款期限、退回順延時數與憑證必填設定即將補上。',
+            'title' => 'admin.modules.settings.title',
+            'description' => 'admin.modules.settings.description',
         ],
     ];
 
@@ -40,6 +40,11 @@ class ComingSoonController extends Controller
 
         abort_unless(is_string($routeName) && array_key_exists($routeName, $this->modules), 404);
 
-        return view('admin.coming-soon', $this->modules[$routeName]);
+        $module = $this->modules[$routeName];
+
+        return view('admin.coming-soon', [
+            'title' => __($module['title']),
+            'description' => __($module['description']),
+        ]);
     }
 }

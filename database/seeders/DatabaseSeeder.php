@@ -15,11 +15,13 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            LocaleSeeder::class,
             CurrencySeeder::class,
             SystemSettingSeeder::class,
             ShippingZoneSeeder::class,
             OfflinePaymentAccountSeeder::class,
             AdminSeeder::class,
+            CategorySeeder::class,
         ]);
     }
 }

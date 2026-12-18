@@ -1,11 +1,18 @@
+@php
+    $htmlLang = match (app()->getLocale()) {
+        'zh_CN' => 'zh-Hans',
+        'zh_TW' => 'zh-Hant',
+        default => str_replace('_', '-', app()->getLocale()),
+    };
+@endphp
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="{{ $htmlLang }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>@yield('title', '後台')｜{{ config('app.name', '喵爪') }}</title>
+        <title>@yield('title', __('admin.title_suffix'))｜{{ config('app.name', '喵爪') }}</title>
 
         <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
         <link rel="icon" href="{{ asset('favicon-32x32.png') }}" type="image/png" sizes="32x32">
