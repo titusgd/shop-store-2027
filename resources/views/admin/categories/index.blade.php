@@ -86,11 +86,11 @@
                                 </x-ui.badge>
                             </td>
                             <td class="px-5 py-4 tabular-nums text-ink-muted">{{ $category->products_count }}</td>
-                            <td class="px-5 py-4">
+                            <td class="px-5 py-4 whitespace-nowrap">
                                 @php
                                     $toggleLabel = $category->is_active ? '停用' : '啟用';
                                 @endphp
-                                <div class="flex justify-end gap-2">
+                                <div class="flex flex-nowrap items-center justify-end gap-2">
                                     <x-ui.button
                                         href="{{ route('admin.categories.edit', $category) }}"
                                         variant="ghost"
@@ -101,6 +101,7 @@
                                     <form
                                         method="POST"
                                         action="{{ route('admin.categories.toggle-active', $category) }}"
+                                        class="shrink-0"
                                         onsubmit="return confirm(@js('確定要'.$toggleLabel.'此分類？'))"
                                     >
                                         @csrf
@@ -115,6 +116,7 @@
                                     <form
                                         method="POST"
                                         action="{{ route('admin.categories.destroy', $category) }}"
+                                        class="shrink-0"
                                         onsubmit="return confirm(@js('確定刪除分類「'.$category->translatedName().'」？'))"
                                     >
                                         @csrf
@@ -126,7 +128,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-5 py-16 text-center text-ink-muted">
+                            <td colspan="8" class="px-5 py-16 text-center text-ink-muted">
                                 尚未建立分類，或找不到符合條件的結果。
                             </td>
                         </tr>
