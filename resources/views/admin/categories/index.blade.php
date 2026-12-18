@@ -80,7 +80,7 @@
                                     </span>
                                 @endif
                             </td>
-                            <td class="px-5 py-4">
+                            <td class="px-5 py-4 whitespace-nowrap">
                                 <x-ui.badge :tone="$category->is_active ? 'success' : 'danger'">
                                     {{ $category->is_active ? '啟用' : '停用' }}
                                 </x-ui.badge>
