@@ -13,6 +13,7 @@
     <form
         method="POST"
         action="{{ route('admin.categories.update', $category) }}"
+        enctype="multipart/form-data"
         class="max-w-2xl space-y-5 rounded-2xl border border-border bg-surface p-6"
     >
         @csrf

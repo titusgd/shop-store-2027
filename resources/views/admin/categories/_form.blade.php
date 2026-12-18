@@ -65,6 +65,54 @@
     </div>
 </div>
 
+<div
+    class="space-y-3"
+    data-category-image
+    data-existing-image="{{ $category?->imageUrl() ?? '' }}"
+>
+    <div class="space-y-1.5">
+        <label for="category-image" class="block text-sm font-medium text-ink">分類圖片</label>
+        <input
+            id="category-image"
+            type="file"
+            name="image"
+            accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+            class="block w-full text-sm text-ink file:mr-3 file:rounded-lg file:border-0 file:bg-surface-subtle file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink hover:file:bg-border/60"
+            data-category-image-input
+        >
+        <p class="text-xs text-ink-muted">選填。支援 JPEG／PNG／WebP，最大 2MB。選擇後可即時預覽；編輯時可替換或清除。</p>
+        @error('image')
+            <p class="text-xs text-danger">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div
+        class="{{ $category?->imageUrl() ? '' : 'hidden' }} overflow-hidden rounded-xl border border-border bg-admin-canvas/50"
+        data-category-image-preview-wrap
+    >
+        <img
+            src="{{ $category?->imageUrl() }}"
+            alt="分類圖片預覽"
+            class="h-40 w-full object-cover"
+            data-category-image-preview
+        >
+    </div>
+
+    @if ($category?->image_path)
+        <label class="flex items-center gap-2 text-sm text-ink-muted">
+            <input
+                type="checkbox"
+                name="remove_image"
+                value="1"
+                class="size-4 rounded border-border text-accent focus:ring-accent/30"
+                data-category-image-remove
+                @checked(old('remove_image'))
+            >
+            清除目前圖片
+        </label>
+    @endif
+</div>
+
 <div class="grid gap-4 md:grid-cols-2">
     <x-ui.input
         label="Slug"
@@ -136,6 +184,56 @@
 
             tabs.forEach((tab) => {
                 tab.addEventListener('click', () => activate(tab.getAttribute('data-locale-tab')));
+            });
+        });
+
+        document.querySelectorAll('[data-category-image]').forEach((root) => {
+            const input = root.querySelector('[data-category-image-input]');
+            const previewWrap = root.querySelector('[data-category-image-preview-wrap]');
+            const preview = root.querySelector('[data-category-image-preview]');
+            const remove = root.querySelector('[data-category-image-remove]');
+            const existing = root.getAttribute('data-existing-image') || '';
+
+            if (! input || ! previewWrap || ! preview) {
+                return;
+            }
+
+            const showPreview = (src) => {
+                if (! src) {
+                    preview.removeAttribute('src');
+                    previewWrap.classList.add('hidden');
+                    return;
+                }
+
+                preview.src = src;
+                previewWrap.classList.remove('hidden');
+            };
+
+            input.addEventListener('change', () => {
+                const file = input.files?.[0];
+
+                if (! file) {
+                    showPreview(remove?.checked ? '' : existing);
+                    return;
+                }
+
+                if (remove) {
+                    remove.checked = false;
+                }
+
+                const reader = new FileReader();
+                reader.onload = () => showPreview(String(reader.result || ''));
+                reader.readAsDataURL(file);
+            });
+
+            remove?.addEventListener('change', () => {
+                if (remove.checked) {
+                    input.value = '';
+                    showPreview('');
+                    return;
+                }
+
+                showPreview(existing);
             });
         });
     </script>

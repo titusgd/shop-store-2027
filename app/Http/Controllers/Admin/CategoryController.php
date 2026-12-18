@@ -8,7 +8,9 @@ use App\Http\Requests\Admin\UpdateCategoryRequest;
 use App\Models\Category;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -52,21 +54,30 @@ class CategoryController extends Controller
 
     public function store(StoreCategoryRequest $request): RedirectResponse
     {
-        $category = DB::transaction(function () use ($request): Category {
-            $category = Category::query()->create([
-                'parent_id' => $request->validated('parent_id'),
-                'slug' => $this->resolveSlug(
-                    $request->validated('slug'),
-                    $request->input('translations.zh-TW.name'),
-                ),
-                'sort_order' => $request->integer('sort_order'),
-                'is_active' => $request->boolean('is_active'),
-            ]);
+        $imagePath = $this->storeUploadedImage($request->file('image'));
 
-            $this->syncTranslations($category, $request->input('translations', []));
+        try {
+            $category = DB::transaction(function () use ($request, $imagePath): Category {
+                $category = Category::query()->create([
+                    'parent_id' => $request->validated('parent_id'),
+                    'slug' => $this->resolveSlug(
+                        $request->validated('slug'),
+                        $request->input('translations.zh-TW.name'),
+                    ),
+                    'sort_order' => $request->integer('sort_order'),
+                    'is_active' => $request->boolean('is_active'),
+                    'image_path' => $imagePath,
+                ]);
 
-            return $category;
-        });
+                $this->syncTranslations($category, $request->input('translations', []));
+
+                return $category;
+            });
+        } catch (\Throwable $exception) {
+            $this->deleteStoredPath($imagePath);
+
+            throw $exception;
+        }
 
         return redirect()
             ->route('admin.categories.index')
@@ -85,20 +96,42 @@ class CategoryController extends Controller
 
     public function update(UpdateCategoryRequest $request, Category $category): RedirectResponse
     {
-        DB::transaction(function () use ($request, $category): void {
-            $category->update([
-                'parent_id' => $request->validated('parent_id'),
-                'slug' => $this->resolveSlug(
-                    $request->validated('slug'),
-                    $request->input('translations.zh-TW.name'),
-                    $category,
-                ),
-                'sort_order' => $request->integer('sort_order'),
-                'is_active' => $request->boolean('is_active'),
-            ]);
+        $previousPath = $category->image_path;
+        $uploadedPath = $this->storeUploadedImage($request->file('image'));
+        $shouldRemove = $request->boolean('remove_image') && $uploadedPath === null;
 
-            $this->syncTranslations($category, $request->input('translations', []));
-        });
+        $nextPath = $previousPath;
+        if ($uploadedPath !== null) {
+            $nextPath = $uploadedPath;
+        } elseif ($shouldRemove) {
+            $nextPath = null;
+        }
+
+        try {
+            DB::transaction(function () use ($request, $category, $nextPath): void {
+                $category->update([
+                    'parent_id' => $request->validated('parent_id'),
+                    'slug' => $this->resolveSlug(
+                        $request->validated('slug'),
+                        $request->input('translations.zh-TW.name'),
+                        $category,
+                    ),
+                    'sort_order' => $request->integer('sort_order'),
+                    'is_active' => $request->boolean('is_active'),
+                    'image_path' => $nextPath,
+                ]);
+
+                $this->syncTranslations($category, $request->input('translations', []));
+            });
+        } catch (\Throwable $exception) {
+            $this->deleteStoredPath($uploadedPath);
+
+            throw $exception;
+        }
+
+        if ($uploadedPath !== null || $shouldRemove) {
+            $this->deleteStoredPath($previousPath);
+        }
 
         $category->refresh()->load('translations');
 
@@ -208,5 +241,23 @@ class CategoryController extends Controller
         }
 
         return $resolved;
+    }
+
+    private function storeUploadedImage(?UploadedFile $file): ?string
+    {
+        if ($file === null) {
+            return null;
+        }
+
+        return $file->store(Category::IMAGE_DIRECTORY, Category::IMAGE_DISK);
+    }
+
+    private function deleteStoredPath(?string $path): void
+    {
+        if (blank($path)) {
+            return;
+        }
+
+        Storage::disk(Category::IMAGE_DISK)->delete($path);
     }
 }

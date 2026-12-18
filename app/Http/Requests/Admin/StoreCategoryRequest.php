@@ -26,6 +26,7 @@ class StoreCategoryRequest extends FormRequest
             ],
             'sort_order' => ['required', 'integer', 'min:0', 'max:9999'],
             'is_active' => ['sometimes', 'boolean'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
             'translations.zh-TW.name' => ['required', 'string', 'max:120'],
             'translations.zh-TW.description' => ['nullable', 'string', 'max:2000'],
             'translations.zh-CN.name' => ['nullable', 'string', 'max:120'],
@@ -44,6 +45,9 @@ class StoreCategoryRequest extends FormRequest
             'slug.unique' => '此Slug 已被使用。',
             'parent_id.exists' => '父分類必須是主分類。',
             'sort_order.required' => '請填寫排序值。',
+            'image.image' => '請上傳有效的圖片檔。',
+            'image.mimes' => '圖片僅支援 JPEG、PNG、WebP。',
+            'image.max' => '圖片大小不可超過 2MB。',
         ];
     }
 

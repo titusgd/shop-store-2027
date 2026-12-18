@@ -36,6 +36,7 @@
                 <thead class="border-b border-border bg-admin-canvas/70 text-ink-muted">
                     <tr>
                         <th class="px-5 py-3 font-medium">排序</th>
+                        <th class="px-5 py-3 font-medium">圖片</th>
                         <th class="px-5 py-3 font-medium">名稱</th>
                         <th class="px-5 py-3 font-medium">Slug</th>
                         <th class="px-5 py-3 font-medium">層級</th>
@@ -48,6 +49,17 @@
                     @forelse ($categories as $category)
                         <tr class="border-b border-border/70 last:border-b-0">
                             <td class="px-5 py-4 tabular-nums text-ink-muted">{{ $category->sort_order }}</td>
+                            <td class="px-5 py-4">
+                                @if ($category->imageUrl())
+                                    <img
+                                        src="{{ $category->imageUrl() }}"
+                                        alt="{{ $category->translatedName() }}"
+                                        class="size-12 rounded-lg object-cover ring-1 ring-border"
+                                    >
+                                @else
+                                    <span class="inline-flex size-12 items-center justify-center rounded-lg bg-admin-canvas text-xs text-ink-subtle ring-1 ring-border">無</span>
+                                @endif
+                            </td>
                             <td class="px-5 py-4">
                                 <p class="font-medium text-ink">{{ $category->translatedName() }}</p>
                                 @if ($zhCn = $category->translation('zh-CN')?->name)
