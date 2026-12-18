@@ -1,9 +1,9 @@
 @php
     $navItems = [
         ['label' => '新品', 'href' => '#featured'],
-        ['label' => '居家', 'href' => '#categories'],
-        ['label' => '餐桌', 'href' => '#categories'],
-        ['label' => '香氛', 'href' => '#categories'],
+        ['label' => '耳環', 'href' => '#categories'],
+        ['label' => '項鍊', 'href' => '#categories'],
+        ['label' => '手鍊', 'href' => '#categories'],
         ['label' => '購物須知', 'href' => '#trust'],
     ];
 @endphp
@@ -28,7 +28,7 @@
             </button>
 
             <a href="{{ url('/') }}" class="font-display text-xl font-bold tracking-[0.08em] text-ink md:text-2xl">
-                {{ config('app.name', '間選') }}
+                {{ config('app.name', '綴光') }}
             </a>
 
             <nav class="hidden items-center gap-6 xl:flex" aria-label="主選單">

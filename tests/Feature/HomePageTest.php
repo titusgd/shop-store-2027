@@ -11,11 +11,12 @@ class HomePageTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertOk();
-        $response->assertSee('間選', false);
-        $response->assertSee('生活選物，從一件剛好的東西開始', false);
+        $response->assertSee('綴光', false);
+        $response->assertSee('小飾品，把日常多點一點光', false);
         $response->assertSee('探索新品', false);
         $response->assertSee('精選分類', false);
         $response->assertSee('最新上架', false);
-        $response->assertSee('為什麼選擇間選', false);
+        $response->assertSee('為什麼選擇綴光', false);
+        $response->assertSee('耳環', false);
     }
 }

@@ -11,17 +11,18 @@
     --font-display: 'Zen Kaku Gothic New', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', ui-sans-serif, system-ui,
         sans-serif;
 
-    --color-bg: #f6f5f2;
+    /* 小飾品店：珍珠白底＋炭墨＋玫瑰金屬點綴（避開奶油陶土／紫白套路） */
+    --color-bg: #f5f4f6;
     --color-surface: #ffffff;
-    --color-surface-subtle: #eceae4;
-    --color-border: #ddd8ce;
-    --color-ink: #1f1f1d;
-    --color-ink-muted: #6b6860;
-    --color-ink-subtle: #9c988e;
-    --color-primary: #2c2a27;
-    --color-primary-hover: #44413c;
-    --color-accent: #4f6b5a;
-    --color-accent-soft: #e7eee9;
+    --color-surface-subtle: #ebe9ee;
+    --color-border: #ddd9e0;
+    --color-ink: #1c1b1f;
+    --color-ink-muted: #6a6670;
+    --color-ink-subtle: #9a95a0;
+    --color-primary: #2a2730;
+    --color-primary-hover: #433e4a;
+    --color-accent: #6b4f5c;
+    --color-accent-soft: #f0e8ec;
     --color-success: #3a6b4c;
     --color-warning: #b4691e;
     --color-danger: #b53d3d;

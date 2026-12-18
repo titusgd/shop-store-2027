@@ -3,9 +3,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="{{ $metaDescription ?? '間選｜日系生活選物，為日常挑一件剛好的東西。' }}">
+        <meta name="description" content="{{ $metaDescription ?? '綴光｜精選小飾品與配件，為穿搭多點一點光。' }}">
 
-        <title>@yield('title', config('app.name', '間選'))</title>
+        <title>@yield('title', config('app.name', '綴光'))</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
         <link
