@@ -5,10 +5,10 @@
 @section('content')
     @php
         $categories = [
-            ['name' => '耳環', 'note' => '貓耳／毛球耳飾', 'tone' => 'bg-[#ffe0e6]'],
-            ['name' => '項鍊', 'note' => '鈴鐺與鎖骨鏈', 'tone' => 'bg-[#d8efe8]'],
-            ['name' => '髮飾', 'note' => '爪印夾與髮圈', 'tone' => 'bg-[#ffe9d8]'],
-            ['name' => '胸針／戒指', 'note' => '喵星人小配件', 'tone' => 'bg-[#ffe8f0]'],
+            ['name' => '耳環', 'note' => '貓耳／毛球耳飾', 'tone' => 'bg-[#ead5d8]'],
+            ['name' => '項鍊', 'note' => '鈴鐺與鎖骨鏈', 'tone' => 'bg-[#e4d8d1]'],
+            ['name' => '髮飾', 'note' => '爪印夾與髮圈', 'tone' => 'bg-[#e8d9c8]'],
+            ['name' => '胸針／戒指', 'note' => '喵星人小配件', 'tone' => 'bg-[#e6d4d9]'],
         ];
 
         $products = [
@@ -45,30 +45,28 @@
             <img
                 src="{{ asset('images/home/hero.jpg') }}"
                 alt="Q 版橘貓插畫，呼應可愛貓系小飾品"
-                class="hero-kenburns h-full w-full object-cover object-[center_30%]"
+                class="hero-kenburns h-full w-full object-cover object-[center_28%]"
                 width="2400"
                 height="1600"
                 fetchpriority="high"
             >
-            {{-- 輕遮罩：保留 Q 版插畫可見度，同時確保白字可讀 --}}
-            <div class="absolute inset-0 bg-gradient-to-t from-[#3a2f35]/78 via-[#3a2f35]/25 to-transparent"></div>
-            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(224,122,138,0.22),transparent_55%)]"></div>
+            {{-- 不加灰色遮罩，避免染灰；文字對比完全交給深色文案卡 --}}
         </div>
 
         <div class="store-container flex min-h-[100svh] flex-col justify-end pb-16 pt-28 md:pb-20 md:pt-32">
-            <div class="max-w-xl">
-                <p class="reveal font-display text-4xl font-bold tracking-[0.12em] md:text-6xl lg:text-7xl">
+            <div class="hero-copy max-w-xl">
+                <p class="reveal font-display text-4xl font-bold tracking-[0.12em] text-ink md:text-6xl lg:text-7xl">
                     {{ config('app.name', '喵爪') }}
                 </p>
-                <h1 class="reveal reveal-delay-1 mt-5 max-w-lg font-display text-2xl font-medium leading-snug tracking-[0.02em] md:text-3xl">
+                <h1 class="reveal reveal-delay-1 mt-4 max-w-lg font-display text-2xl font-medium leading-snug tracking-[0.02em] text-ink md:text-3xl">
                     可愛小飾品，每天多一點喵能量
                 </h1>
-                <p class="reveal reveal-delay-2 mt-4 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
+                <p class="reveal reveal-delay-2 mt-3 max-w-md text-sm leading-relaxed text-ink/80 md:text-base">
                     貓爪耳飾、鈴鐺項鍊、毛球髮夾——把喵星人可愛裝進日常穿搭。
                 </p>
-                <div class="reveal reveal-delay-3 mt-8 flex flex-wrap gap-3">
-                    <a href="#featured" class="btn-primary">逛逛新品</a>
-                    <a href="#categories" class="btn-ghost">看分類</a>
+                <div class="reveal reveal-delay-3 mt-6 flex flex-wrap gap-3">
+                    <a href="#featured" class="btn-hero-primary">逛逛新品</a>
+                    <a href="#categories" class="btn-hero-secondary">看分類</a>
                 </div>
             </div>
         </div>
