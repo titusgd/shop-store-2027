@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Locale;
+use App\Services\LocaleService;
 use Illuminate\Database\Seeder;
 
 class LocaleSeeder extends Seeder
@@ -44,5 +45,7 @@ class LocaleSeeder extends Seeder
                 $locale,
             );
         }
+
+        LocaleService::forgetCache();
     }
 }

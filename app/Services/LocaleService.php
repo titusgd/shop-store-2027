@@ -34,7 +34,9 @@ class LocaleService
 
         $rows = Cache::get(self::CACHE_KEY);
 
-        if (! $this->isAttributeRowList($rows)) {
+        // Empty arrays are intentionally treated as a miss: forever-caching [] after
+        // migrate-before-seed (or a wiped table) would hide the locale switcher forever.
+        if (! $this->isAttributeRowList($rows) || $rows === []) {
             Cache::forget(self::CACHE_KEY);
             Cache::forget(self::LEGACY_CACHE_KEY);
 
@@ -46,7 +48,9 @@ class LocaleService
                 ->values()
                 ->all();
 
-            Cache::forever(self::CACHE_KEY, $rows);
+            if ($rows !== []) {
+                Cache::forever(self::CACHE_KEY, $rows);
+            }
         }
 
         return collect($rows)

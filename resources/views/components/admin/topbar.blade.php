@@ -23,8 +23,9 @@
         </div>
     </div>
 
-    <div class="flex items-center gap-3">
-        <x-locale-switcher compact class="hidden sm:inline-flex" />
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+        {{-- Always visible in sticky header (all breakpoints); do not hide behind sm: --}}
+        <x-locale-switcher compact class="shrink-0" />
 
         <div class="hidden text-right sm:block">
             <p class="text-sm font-medium text-ink">{{ $admin?->name }}</p>
