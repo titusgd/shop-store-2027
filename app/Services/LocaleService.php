@@ -16,6 +16,14 @@ class LocaleService
     public const COOKIE_KEY = 'app_locale';
 
     /**
+     * Cache stores plain attribute arrays only — never Eloquent models / Collections.
+     */
+    public const CACHE_KEY = 'locales.active.rows';
+
+    /** @deprecated Legacy key that previously stored an Eloquent Collection. */
+    public const LEGACY_CACHE_KEY = 'locales.active';
+
+    /**
      * @return Collection<int, Locale>
      */
     public function activeLocales(): Collection
@@ -24,9 +32,26 @@ class LocaleService
             return collect();
         }
 
-        return Cache::rememberForever('locales.active', function () {
-            return Locale::query()->active()->ordered()->get();
-        });
+        $rows = Cache::get(self::CACHE_KEY);
+
+        if (! $this->isAttributeRowList($rows)) {
+            Cache::forget(self::CACHE_KEY);
+            Cache::forget(self::LEGACY_CACHE_KEY);
+
+            $rows = Locale::query()
+                ->active()
+                ->ordered()
+                ->get()
+                ->map(fn (Locale $locale): array => $locale->getAttributes())
+                ->values()
+                ->all();
+
+            Cache::forever(self::CACHE_KEY, $rows);
+        }
+
+        return collect($rows)
+            ->map(fn (array $attributes): Locale => $this->hydrateLocale($attributes))
+            ->values();
     }
 
     /**
@@ -131,6 +156,34 @@ class LocaleService
 
     public static function forgetCache(): void
     {
-        Cache::forget('locales.active');
+        Cache::forget(self::CACHE_KEY);
+        Cache::forget(self::LEGACY_CACHE_KEY);
+    }
+
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    private function hydrateLocale(array $attributes): Locale
+    {
+        $locale = new Locale;
+        $locale->forceFill($attributes);
+        $locale->exists = isset($attributes['id']);
+
+        return $locale;
+    }
+
+    private function isAttributeRowList(mixed $rows): bool
+    {
+        if (! is_array($rows)) {
+            return false;
+        }
+
+        foreach ($rows as $row) {
+            if (! is_array($row) || ! isset($row['code'], $row['laravel_locale'])) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

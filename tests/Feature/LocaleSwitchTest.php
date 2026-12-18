@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Models\Locale;
 use App\Services\LocaleService;
 use Database\Seeders\LocaleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
 class LocaleSwitchTest extends TestCase
@@ -22,6 +25,46 @@ class LocaleSwitchTest extends TestCase
             ->assertSee('简中', false);
 
         $this->assertSame('zh_TW', App::getLocale());
+    }
+
+    public function test_active_locales_cache_stores_plain_arrays_not_eloquent_collections(): void
+    {
+        $this->seed(LocaleSeeder::class);
+        LocaleService::forgetCache();
+
+        $locales = app(LocaleService::class)->activeLocales();
+
+        $this->assertInstanceOf(Collection::class, $locales);
+        $this->assertInstanceOf(Locale::class, $locales->first());
+
+        $cached = Cache::get(LocaleService::CACHE_KEY);
+
+        $this->assertIsArray($cached);
+        $this->assertIsArray($cached[0] ?? null);
+        $this->assertArrayHasKey('code', $cached[0]);
+        $this->assertSame('zh-TW', $cached[0]['code']);
+    }
+
+    public function test_corrupt_locale_cache_is_rebuilt_and_admin_login_still_works(): void
+    {
+        $this->seed(LocaleSeeder::class);
+
+        // Simulate legacy / broken cache payloads (Collection / Incomplete_Class-like).
+        Cache::forever(LocaleService::CACHE_KEY, Locale::query()->get());
+        Cache::forever(
+            LocaleService::LEGACY_CACHE_KEY,
+            unserialize('O:32:"App\\Models\\MissingLocaleCacheRow":0:{}'),
+        );
+
+        $locales = app(LocaleService::class)->activeLocales();
+
+        $this->assertInstanceOf(Collection::class, $locales);
+        $this->assertTrue($locales->every(fn ($locale) => $locale instanceof Locale));
+        $this->assertIsArray(Cache::get(LocaleService::CACHE_KEY));
+
+        $this->get(route('admin.login'))
+            ->assertOk()
+            ->assertSee('喵爪後台登入', false);
     }
 
     public function test_guest_can_switch_locale_via_route(): void
