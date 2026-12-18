@@ -18,6 +18,7 @@
         $navGroups[] = [
             'label' => '系統設定',
             'items' => [
+                ['label' => '語系', 'route' => 'admin.locales.index', 'match' => 'admin.locales.*'],
                 ['label' => '配送區域', 'route' => 'admin.shipping-zones.index', 'match' => 'admin.shipping-zones.*'],
                 ['label' => '幣別匯率', 'route' => 'admin.currencies.index', 'match' => 'admin.currencies.*'],
                 ['label' => '收款帳戶', 'route' => 'admin.payment-accounts.index', 'match' => 'admin.payment-accounts.*'],

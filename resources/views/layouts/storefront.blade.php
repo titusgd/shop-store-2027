@@ -1,5 +1,12 @@
+@php
+    $htmlLang = match (app()->getLocale()) {
+        'zh_CN' => 'zh-Hans',
+        'zh_TW' => 'zh-Hant',
+        default => str_replace('_', '-', app()->getLocale()),
+    };
+@endphp
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="{{ $htmlLang }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">

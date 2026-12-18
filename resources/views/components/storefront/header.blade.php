@@ -41,14 +41,9 @@
         </div>
 
         <div class="flex items-center gap-1 sm:gap-2">
-            <button
-                type="button"
-                class="hidden h-11 items-center gap-2 rounded-full px-3 text-sm text-ink-muted transition hover:bg-surface-subtle hover:text-ink sm:inline-flex"
-                aria-label="語系與幣別（即將開放）"
-                disabled
-            >
-                繁中 · TWD
-            </button>
+            <div class="hidden sm:block">
+                <x-storefront.locale-switcher />
+            </div>
 
             <a
                 href="#featured"
