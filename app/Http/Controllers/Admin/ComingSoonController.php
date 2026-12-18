@@ -32,10 +32,6 @@ class ComingSoonController extends Controller
             'title' => '系統參數',
             'description' => '付款期限、退回順延時數與憑證必填設定即將補上。',
         ],
-        'admin.admins.index' => [
-            'title' => '管理者帳號',
-            'description' => '超級管理者可新增／停用 operator 帳號的介面即將補上。',
-        ],
     ];
 
     public function __invoke(Request $request): View
