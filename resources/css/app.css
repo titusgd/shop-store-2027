@@ -8,21 +8,22 @@
 @theme {
     --font-sans: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', 'Instrument Sans', ui-sans-serif, system-ui,
         sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-display: 'Zen Kaku Gothic New', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', ui-sans-serif, system-ui,
+    --font-display: 'Zen Maru Gothic', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', ui-sans-serif, system-ui,
         sans-serif;
 
-    /* 小飾品店：珍珠白底＋炭墨＋玫瑰金屬點綴（避開奶油陶土／紫白套路） */
-    --color-bg: #f5f4f6;
+    /* 可愛貓系小飾品：柔粉米＋薄荷底，鼻尖珊瑚粉點綴（避開紫白／奶油陶土／正式金工） */
+    --color-bg: #fff6f3;
     --color-surface: #ffffff;
-    --color-surface-subtle: #ebe9ee;
-    --color-border: #ddd9e0;
-    --color-ink: #1c1b1f;
-    --color-ink-muted: #6a6670;
-    --color-ink-subtle: #9a95a0;
-    --color-primary: #2a2730;
-    --color-primary-hover: #433e4a;
-    --color-accent: #6b4f5c;
-    --color-accent-soft: #f0e8ec;
+    --color-surface-subtle: #ffe9e4;
+    --color-border: #f0d5ce;
+    --color-ink: #3a2f35;
+    --color-ink-muted: #7a6670;
+    --color-ink-subtle: #a9929a;
+    --color-primary: #4a3540;
+    --color-primary-hover: #634854;
+    --color-accent: #e07a8a;
+    --color-accent-soft: #ffe0e6;
+    --color-mint: #d8efe8;
     --color-success: #3a6b4c;
     --color-warning: #b4691e;
     --color-danger: #b53d3d;
@@ -36,6 +37,10 @@
 
     body {
         @apply bg-bg font-sans text-ink antialiased;
+        background-image:
+            radial-gradient(ellipse 80% 50% at 0% 0%, rgb(216 239 232 / 0.55), transparent 55%),
+            radial-gradient(ellipse 70% 45% at 100% 8%, rgb(255 224 230 / 0.7), transparent 50%);
+        background-attachment: fixed;
     }
 
     ::selection {
@@ -59,11 +64,11 @@
 
 @layer components {
     .btn-primary {
-        @apply inline-flex h-11 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-white transition duration-300 ease-out hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+        @apply inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-white transition duration-300 ease-out hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
     }
 
     .btn-ghost {
-        @apply inline-flex h-11 items-center justify-center rounded-md border border-white/55 bg-white/10 px-6 text-sm font-medium text-white backdrop-blur-sm transition duration-300 ease-out hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+        @apply inline-flex h-11 items-center justify-center rounded-full border border-white/60 bg-white/15 px-6 text-sm font-medium text-white backdrop-blur-sm transition duration-300 ease-out hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
     }
 
     .reveal {
@@ -87,7 +92,12 @@
     }
 
     .trust-line {
-        @apply relative pl-4 before:absolute before:left-0 before:top-1 before:h-8 before:w-px before:bg-accent/40;
+        @apply relative pl-4 before:absolute before:left-0 before:top-1 before:h-8 before:w-px before:bg-accent/50;
+    }
+
+    .paw-dot::after {
+        content: '';
+        @apply ml-1 inline-block size-1.5 rounded-full bg-accent align-middle opacity-80;
     }
 }
 

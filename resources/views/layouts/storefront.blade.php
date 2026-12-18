@@ -3,13 +3,13 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="{{ $metaDescription ?? '綴光｜精選小飾品與配件，為穿搭多點一點光。' }}">
+        <meta name="description" content="{{ $metaDescription ?? '喵爪｜可愛貓系小飾品，把喵能量戴上身。' }}">
 
-        <title>@yield('title', config('app.name', '綴光'))</title>
+        <title>@yield('title', config('app.name', '喵爪'))</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
         <link
-            href="https://fonts.bunny.net/css?family=noto-sans-tc:400,500,600,700|zen-kaku-gothic-new:500,700&display=swap"
+            href="https://fonts.bunny.net/css?family=noto-sans-tc:400,500,600,700|zen-maru-gothic:500,700&display=swap"
             rel="stylesheet"
         >
 

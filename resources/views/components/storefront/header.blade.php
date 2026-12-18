@@ -3,7 +3,7 @@
         ['label' => '新品', 'href' => '#featured'],
         ['label' => '耳環', 'href' => '#categories'],
         ['label' => '項鍊', 'href' => '#categories'],
-        ['label' => '手鍊', 'href' => '#categories'],
+        ['label' => '髮飾', 'href' => '#categories'],
         ['label' => '購物須知', 'href' => '#trust'],
     ];
 @endphp
@@ -16,7 +16,7 @@
         <div class="flex items-center gap-3 xl:gap-8">
             <button
                 type="button"
-                class="inline-flex size-11 items-center justify-center rounded-md text-ink xl:hidden"
+                class="inline-flex size-11 items-center justify-center rounded-full text-ink xl:hidden"
                 data-nav-toggle
                 aria-expanded="false"
                 aria-controls="mobile-nav"
@@ -27,13 +27,13 @@
                 </svg>
             </button>
 
-            <a href="{{ url('/') }}" class="font-display text-xl font-bold tracking-[0.08em] text-ink md:text-2xl">
-                {{ config('app.name', '綴光') }}
+            <a href="{{ url('/') }}" class="font-display text-xl font-bold tracking-[0.06em] text-ink md:text-2xl">
+                {{ config('app.name', '喵爪') }}
             </a>
 
             <nav class="hidden items-center gap-6 xl:flex" aria-label="主選單">
                 @foreach ($navItems as $item)
-                    <a href="{{ $item['href'] }}" class="text-sm text-ink-muted transition hover:text-ink">
+                    <a href="{{ $item['href'] }}" class="text-sm text-ink-muted transition hover:text-accent">
                         {{ $item['label'] }}
                     </a>
                 @endforeach
@@ -43,7 +43,7 @@
         <div class="flex items-center gap-1 sm:gap-2">
             <button
                 type="button"
-                class="hidden h-11 items-center gap-2 rounded-md px-3 text-sm text-ink-muted transition hover:bg-surface-subtle hover:text-ink sm:inline-flex"
+                class="hidden h-11 items-center gap-2 rounded-full px-3 text-sm text-ink-muted transition hover:bg-surface-subtle hover:text-ink sm:inline-flex"
                 aria-label="語系與幣別（即將開放）"
                 disabled
             >
@@ -52,7 +52,7 @@
 
             <a
                 href="#featured"
-                class="inline-flex size-11 items-center justify-center rounded-md text-ink transition hover:bg-surface-subtle"
+                class="inline-flex size-11 items-center justify-center rounded-full text-ink transition hover:bg-surface-subtle"
                 aria-label="搜尋商品"
             >
                 <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -63,7 +63,7 @@
 
             <a
                 href="#featured"
-                class="relative inline-flex size-11 items-center justify-center rounded-md text-ink transition hover:bg-surface-subtle"
+                class="relative inline-flex size-11 items-center justify-center rounded-full text-ink transition hover:bg-surface-subtle"
                 aria-label="購物車"
             >
                 <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -71,7 +71,7 @@
                     <circle cx="8.2" cy="15.6" r="1" fill="currentColor" />
                     <circle cx="13.8" cy="15.6" r="1" fill="currentColor" />
                 </svg>
-                <span class="absolute right-1.5 top-1.5 inline-flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] leading-4 text-white">0</span>
+                <span class="absolute right-1.5 top-1.5 inline-flex min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] leading-4 text-white">0</span>
             </a>
         </div>
     </div>
@@ -84,7 +84,7 @@
     >
         <nav class="store-container flex flex-col gap-1 py-3" aria-label="手機選單">
             @foreach ($navItems as $item)
-                <a href="{{ $item['href'] }}" class="rounded-md px-3 py-3 text-sm text-ink hover:bg-surface-subtle" data-nav-link>
+                <a href="{{ $item['href'] }}" class="rounded-full px-3 py-3 text-sm text-ink hover:bg-surface-subtle" data-nav-link>
                     {{ $item['label'] }}
                 </a>
             @endforeach
