@@ -31,3 +31,35 @@ if (header) {
         }
     });
 }
+
+const adminShell = document.querySelector('[data-admin-shell]');
+
+if (adminShell) {
+    const toggle = adminShell.querySelector('[data-admin-nav-toggle]');
+    const sidebar = adminShell.querySelector('[data-admin-sidebar]');
+    const overlay = adminShell.querySelector('[data-admin-overlay]');
+
+    const setOpen = (open) => {
+        if (!toggle || !sidebar || !overlay) {
+            return;
+        }
+
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+        sidebar.classList.toggle('-translate-x-full', !open);
+        overlay.classList.toggle('hidden', !open);
+    };
+
+    toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        setOpen(open);
+    });
+
+    overlay?.addEventListener('click', () => setOpen(false));
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            setOpen(false);
+        }
+    });
+}
