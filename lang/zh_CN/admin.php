@@ -118,17 +118,22 @@ return [
         'delete' => '删除',
     ],
 
-
     'products' => [
         'title' => '商品管理',
         'heading' => '商品管理',
-        'subheading' => '多规格 SKU 骨架',
+        'subheading' => '多规格 SKU 与库存',
         'manage' => '商品与 SKU',
-        'hint' => '此页为骨架：后续将支持多语言编辑、规格组合与库存异动稽核。',
+        'hint' => '支持多语言、分类关联、图片、单／多规格 SKU 与库存稽核。',
+        'add' => '新增商品',
         'add_soon' => '新增商品（即将开放）',
         'list' => '商品列表',
         'empty' => '尚未建立商品',
-        'empty_hint' => '商品数据表与 CRUD 将于阶段一 B（分类／SKU／库存）实现。',
+        'empty_hint' => '点右上角新增第一件商品，或执行 ProductSeeder。',
+        'search' => '搜索',
+        'search_placeholder' => '名称、slug 或 SKU',
+        'clear' => '清除',
+        'status_filter' => '状态',
+        'all_status' => '全部状态',
     ],
 
     'locales' => [

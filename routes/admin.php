@@ -33,6 +33,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->name('categories.toggle-active');
 
         Route::get('products', [ProductController::class, 'index'])->name('products.index');
+        Route::get('products/create', [ProductController::class, 'create'])->name('products.create');
+        Route::post('products', [ProductController::class, 'store'])->name('products.store');
+        Route::get('products/{product}/edit', [ProductController::class, 'edit'])->name('products.edit');
+        Route::put('products/{product}', [ProductController::class, 'update'])->name('products.update');
+        Route::delete('products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
+        Route::post('products/{product}/toggle-status', [ProductController::class, 'toggleStatus'])
+            ->name('products.toggle-status');
+        Route::post('products/{product}/skus/{sku}/adjust-stock', [ProductController::class, 'adjustStock'])
+            ->name('products.skus.adjust-stock');
+
         Route::get('orders', ComingSoonController::class)->name('orders.index');
 
         Route::middleware(EnsureSuperAdmin::class)->group(function () {

@@ -27,7 +27,7 @@
     <section class="mt-8 rounded-2xl border border-border bg-surface p-6">
         <h2 class="text-lg font-semibold text-ink">{{ __('admin.dashboard.next_steps') }}</h2>
         <ul class="mt-4 space-y-2 text-sm text-ink-muted">
-            <li>・商品分類／多規格 SKU／庫存稽核（PR #3）</li>
+            <li>・商品分類／多規格 SKU／庫存稽核（已開放商品管理）</li>
             <li>・配送、匯率、收款帳戶與系統參數 CRUD（PR #2 剩餘）</li>
             <li>・訂單對帳出貨與儀表板真實數據（PR #7）</li>
         </ul>
