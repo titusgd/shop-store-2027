@@ -8,7 +8,8 @@ use Illuminate\Database\Seeder;
 class LocaleSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Demo storefront / admin UI locales for local testing.
+     * zh-TW is default + content-required; zh-CN is active optional content locale.
      */
     public function run(): void
     {

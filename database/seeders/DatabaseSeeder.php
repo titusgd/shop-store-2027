@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             ShippingZoneSeeder::class,
             OfflinePaymentAccountSeeder::class,
             AdminSeeder::class,
+            CategorySeeder::class,
         ]);
     }
 }
